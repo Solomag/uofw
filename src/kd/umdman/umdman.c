@@ -2477,7 +2477,7 @@ s32 sceUmdManGetBootFrom(void)
 }
 
 /* 0x4c38  0xC8D137FA - thin wrapper over an ATA query */
-s32 sceUmdMan_driver_C8D137FA(void)
+s32 sceUmdManGetErrorCodeFromSenseCode(void)
 {
     return sceAtaGetErrorCodeFromReqSense();
 }
