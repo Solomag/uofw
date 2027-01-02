@@ -436,8 +436,8 @@ static s32 umd9660CacheIoThread(SceSize args, void *argp);                 /* su
 static s32 umd9660_sub_39b8(void);                                         /* sub_39b8: sample the read-head LBA */
 static u32 umd9660DualLayerRemap(u32 lba);                                 /* sub_5a74: dual-layer sector remap */
 static s32 umd9660_sub_4178(void);                                         /* sub_4178: interrupt-busy probe */
-s32 sceUmd9660_driver_40FF9B68(void);                                      /* export @0x61b8 (used by sub_39b8) */
-s32 sceUmd9660_driver_7EB57F56(void);                                      /* export @0x61f4 (used by 7C89B826) */
+s32 sceUmd9660GetLastSectorOnDVD(void);                                      /* export @0x61b8 (used by sub_39b8) */
+s32 sceUmd9660GetL0EndSectorOnDVD(void);                                      /* export @0x61f4 (used by 7C89B826) */
 s32 sceUmd9660SetPFI(void);                                      /* export @0x19a0 (used by df_open) */
 static s32 umd9660_sub_2cfc(Umd9660ReadCmd *cmd, void *buf, s32 sel);      /* sub_2cfc: 8-case buffer slicer */
 static s32 umd9660_sub_2e88(Umd9660ReadCmd *cmd, void *buf, s32 sel);      /* sub_2e88: mode 3/7 buffer slicer */
@@ -2986,7 +2986,7 @@ static s32 umd9660_sub_2c4c(void *buf, Umd9660ReadCmd *cmd, s32 result)
 static s32 umd9660_sub_39b8(void)
 {
     if (sceUmdManIsDvdDrive() != 0)
-        return sceUmd9660_driver_40FF9B68();
+        return sceUmd9660GetLastSectorOnDVD();
 
     sceUmdManWaitSema();
     sceUmdManGetUmdDiscInfo();
@@ -4721,8 +4721,8 @@ s32 sceUmd9660SetPFI(void)
         f3e = umd9660_sub_61d0();
         f3d = umd9660_sub_61dc();
         f44 = umd9660_sub_61ac();
-        f48 = sceUmd9660_driver_40FF9B68();
-        f58 = sceUmd9660_driver_7EB57F56();
+        f48 = sceUmd9660GetLastSectorOnDVD();
+        f58 = sceUmd9660GetL0EndSectorOnDVD();
         f3f = umd9660_sub_61e8();
     } else {
         u8 *ctx = (u8 *)sceUmdManGetUmdDiscInfo();
@@ -4951,13 +4951,13 @@ s32 sceUmd9660Term(void)                                            /* @0x3728 *
 }
 
 /* The following exports are simple accessors to the disc-layout fields of the
-   manager, populated while mounting the UMD. Names are the raw Sony NIDs as
-   they are not documented; behaviour is reversed from 6.60. */
-s32 sceUmd9660_driver_7EB57F56(void) { return g_umd9660.unk1424; }
-s32 sceUmd9660_driver_40FF9B68(void) { return g_umd9660.unk1428; }
-s32 sceUmd9660_driver_887C3193(void) { return g_umd9660.unk1434; }
-s32 sceUmd9660_driver_C0933C16(void) { return g_umd9660.unk1438; }
-s32 sceUmd9660_driver_56D806DD(void) { return g_umd9660.unk143C; }
+   manager, populated while mounting the UMD. Names are from PSPLibDoc 6.60;
+   behaviour is reversed from 6.60. */
+s32 sceUmd9660GetL0EndSectorOnDVD(void) { return g_umd9660.unk1424; }
+s32 sceUmd9660GetLastSectorOnDVD(void) { return g_umd9660.unk1428; }
+s32 sceUmd9660GetUserData0LBA4DVD(void) { return g_umd9660.unk1434; }
+s32 sceUmd9660GetUserData1LBA4DVD(void) { return g_umd9660.unk1438; }
+s32 sceUmd9660GetVol1StartLBA4DVD(void) { return g_umd9660.unk143C; }
 
 /* ========================================================================= */
 /* Module entry points                                                       */
