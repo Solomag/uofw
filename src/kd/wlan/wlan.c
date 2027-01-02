@@ -3403,7 +3403,7 @@ s32 sceWlanGPSend(s32 chan, void *data, u32 size)
     return ret;
 }
 
-s32 sceWlanDrv_driver_2519EAA7(void);
+s32 sceWlanDropCheck(void);
 
 /*
  * Worker behind sceWlanGPRecv. In the GameMode-active state, and only when the
@@ -3426,7 +3426,7 @@ static s32 wlanGPRecvLocked(WlanContext *ctx, s32 chan, void *buf, u32 size, voi
     } else if ((u32)chan >= (u32)(s32)*(const s16 *)(hw + 0x54A)
                || (u32)(s32)*(const s16 *)(hw + 0x54C) < size) {
         ret = SCE_NET_WLAN_ERROR_INVALID_ARG;
-    } else if (sceWlanDrv_driver_2519EAA7() > 0) {
+    } else if (sceWlanDropCheck() > 0) {
         ret = 0;
     } else {
         s32 (*method)(void *, s32, void *, u32, void *) =
@@ -3840,7 +3840,7 @@ s32 sceWlanDrv_driver_EDD207B1(s32 index, const u8 *id)
 }
 
 /*
- * GameMode discover/send throttle state. sceWlanDrv_driver_2519EAA7 draws from a
+ * GameMode discover/send throttle state. sceWlanDropCheck draws from a
  * GFSR(521,32) pool and gates on wall-clock seconds so a caller is granted a
  * "send now" token only occasionally and then held open for a base window. The
  * pool and the count/base parameters are seeded elsewhere; while count is 0 (not
@@ -3902,7 +3902,7 @@ static void gpPoolSeed(u32 seed)
     g_gpPoolIdx = 520;
 }
 
-s32 sceWlanDrv_driver_2519EAA7(void)
+s32 sceWlanDropCheck(void)
 {
     u32 sec, flags, idx, rnd;
     s32 granted = 0;
@@ -14612,21 +14612,7 @@ static SceUInt sub_4cf0(void *common)
 /* ------------------------------------------------------------------------- */
 
 s32 sceWlanDevInit(SceSize args, void *argp) __attribute__((alias("module_start")));
-s32 sceWlanDrv_driver_1C18F5FE(void) __attribute__((alias("sceWlanDevAttach")));
-void sceWlanDrv_driver_8DF43D4C(void) __attribute__((alias("sceWlanDevDetach")));
-s32 sceWlanDrv_driver_0CAB500F(s32, const void *) __attribute__((alias("sceWlanSetWakeUp")));
-s32 sceWlanDrv_driver_58EDD140(s32, const void *) __attribute__((alias("sceWlanSetHostDiscover")));
-s32 sceWlanDrv_driver_C4BCD411(s32, s32) __attribute__((alias("sceWlanDevSetGPIO")));
-s32 sceWlanDrv_driver_67645D5F(s32) __attribute__((alias("sceWlanDevGetStateGPIO")));
 s32 sceWlanDevEnd(SceSize, void *) __attribute__((alias("module_stop")));
-s32 sceWlanDrv_driver_0387523A(void) __attribute__((alias("sceWlanDevIsPowerOn")));
-s32 sceWlanDrv_driver_7C0EC2A9(void) __attribute__((alias("sceWlanDevIsGameMode")));
-s32 sceWlanDrv_driver_ED79DCD4(void *) __attribute__((alias("sceWlanGPPrevEstablishActive")));
-s32 sceWlanDrv_driver_60A078E9(void *, void *) __attribute__((alias("sceWlanGPGetOptData")));
-s32 sceWlanDrv_driver_EEC2F8AB(s32, void *, u32) __attribute__((alias("sceWlanGPSend")));
-s32 sceWlanDrv_driver_04DBA413(s32, void *, u32, void *) __attribute__((alias("sceWlanGPRecv")));
-s32 sceWlanDrv_driver_02E66C38(SceUID) __attribute__((alias("sceWlanGPRegisterCallback")));
-s32 sceWlanDrv_driver_54764A18(void) __attribute__((alias("sceWlanGPUnRegisterCallback")));
 s32 sceWlanDrv_driver_5E3A5AD3(const void *) __attribute__((alias("sceWlanDrv_lib_81579D36")));
 s32 sceWlanDrv_driver_B17481BB(s32) __attribute__((alias("sceWlanDrv_lib_5BAA1FE5")));
 s32 sceWlanDrv_driver_F713143F(void *) __attribute__((alias("sceWlanDrv_lib_4C14BACA")));
